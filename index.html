@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8f4">
+    <title>Overland Packer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+          </span>
+          <div>
+            <p class="eyebrow">Overlanding</p>
+            <h1>Overland Packer</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="stat-pill" aria-live="polite">
+            <strong id="selected-count">0</strong>
+            <span>selected</span>
+          </div>
+          <button class="ghost-button" id="print-button" type="button">Print</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="view" id="selection-view" aria-labelledby="selection-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Trip kit</p>
+              <h2 id="selection-title">Choose Gear</h2>
+            </div>
+            <div class="activity-tabs" aria-label="Activity">
+              <button class="activity-tab is-active" type="button">Overlanding</button>
+            </div>
+          </div>
+
+          <div class="planner-layout">
+            <aside class="control-panel" aria-label="Packing controls">
+              <div class="panel-block">
+                <label class="field-label" for="search-input">Find item</label>
+                <input id="search-input" class="search-input" type="search" placeholder="Coffee, tent, bear spray...">
+              </div>
+
+              <div class="panel-block">
+                <h3>Quick kits</h3>
+                <div class="kit-grid" id="kit-buttons"></div>
+              </div>
+
+              <form class="panel-block add-item-form" id="add-item-form">
+                <h3>Add item</h3>
+                <label class="field-label" for="custom-name">Item name</label>
+                <input id="custom-name" class="text-input" name="name" type="text" autocomplete="off" maxlength="60">
+
+                <label class="field-label" for="custom-category">Category</label>
+                <select id="custom-category" class="select-input" name="category"></select>
+
+                <button class="secondary-button full-width" type="submit">Add to list</button>
+              </form>
+
+              <div class="panel-block compact-actions">
+                <button class="ghost-button full-width" id="clear-selection" type="button">Clear selections</button>
+                <button class="ghost-button full-width" id="expand-all" type="button">Expand all</button>
+              </div>
+            </aside>
+
+            <section class="gear-panel" aria-label="Gear categories">
+              <div class="section-toolbar">
+                <div>
+                  <h3>Master list</h3>
+                  <p id="visible-count">0 items</p>
+                </div>
+              </div>
+              <div class="category-list" id="category-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view is-hidden" id="checklist-view" aria-labelledby="checklist-title">
+          <div class="checklist-header">
+            <div>
+              <p class="eyebrow">Packing mode</p>
+              <h2 id="checklist-title">Checklist</h2>
+            </div>
+            <div class="checklist-actions">
+              <button class="ghost-button" id="edit-button" type="button">Edit</button>
+              <button class="ghost-button" id="reset-packed" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="progress-panel">
+            <div>
+              <strong id="packed-count">0 / 0 packed</strong>
+              <span id="remaining-count">0 remaining</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progress-bar"></span>
+            </div>
+          </div>
+
+          <div class="packed-list" id="packed-list"></div>
+        </section>
+      </main>
+
+      <div class="action-bar" id="action-bar">
+        <div>
+          <strong id="bar-selected-count">0 selected</strong>
+          <span id="bar-summary">Ready when you are</span>
+        </div>
+        <button class="primary-button" id="generate-button" type="button" disabled>Generate Checklist</button>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
