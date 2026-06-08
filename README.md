@@ -2,6 +2,8 @@
 
 A dependency-free static packing checklist app for camping, overlanding, and road trips.
 
+[Open PackPlan](https://davidlrnt.github.io/PackPlan/)
+
 Open `index.html` directly in a browser, or serve the folder with any static file server.
 
 ## What is included
